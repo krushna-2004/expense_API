@@ -4,46 +4,6 @@ A small REST API for tracking personal expenses, built with **FastAPI**.
 
 Expenses are stored in memory and mirrored to a local JSON file (`data.json`) so data survives a server restart. No database is required.
 
-## Features
-
-* Add an expense (`title`, `amount`, `category`, `date`) — the server assigns a unique `id`
-* View all expenses
-* Filter expenses by category (case-insensitive)
-* Calculate total expenses — overall or for a single category
-* View a per-category totals breakdown in one call
-* Delete an expense by ID
-* Data persistence using a local JSON file
-* Automatic API documentation using Swagger UI
-* Input validation using Pydantic
-* Automated tests using Pytest
-
-## Project Structure
-
-```text
-your-repo/
-├── README.md
-├── AI_NOTES.md
-├── requirements.txt
-├── data.json
-├── src/
-│   ├── app.py
-│   ├── models.py
-│   └── storage.py
-└── tests/
-    └── test_api.py
-```
-
-### File Description
-
-| File                | Description                                      |
-| ------------------- | ------------------------------------------------ |
-| `src/app.py`        | FastAPI application and route handlers           |
-| `src/models.py`     | Pydantic request/response schemas and validation |
-| `src/storage.py`    | In-memory storage and JSON-file persistence      |
-| `tests/test_api.py` | Pytest test suite                                |
-| `requirements.txt`  | Python dependencies                              |
-| `data.json`         | Local file used for data persistence             |
-
 ## Requirements
 
 * Python 3.10+
@@ -371,47 +331,7 @@ Delete an expense:
 DELETE /expenses/{expense_id}
 ```
 
-## Design Notes
 
-### Storage
-
-`src/storage.py` maintains expenses in an in-memory dictionary for fast access and mirrors the data to a local JSON file.
-
-The JSON file is rewritten whenever an expense is added or deleted.
-
-This approach is simple and suitable for a personal, single-user application with hundreds to a few thousand expenses.
-
-It is **not designed for high-concurrency or high-throughput production workloads**. A real database such as PostgreSQL or SQLite would be more appropriate for a larger application.
-
-### Validation
-
-Input validation is handled by **Pydantic** models in `src/models.py`.
-
-The API validates:
-
-* Positive expense amounts
-* Non-empty titles
-* Non-empty categories
-* Valid calendar dates
-* Correct date format
-
-Invalid requests return:
-
-```text
-422 Unprocessable Entity
-```
-
-### IDs
-
-Each expense receives a server-generated **UUID**.
-
-Clients do not need to create or guess expense IDs.
-
-Example:
-
-```text
-9a886bf0-cb66-433f-9def-bf7928e7908b
-```
 
 ## Technologies Used
 
@@ -423,21 +343,3 @@ Example:
 * **JSON**
 * **REST API**
 
-## Future Improvements
-
-Possible improvements for future versions:
-
-* Add user authentication
-* Add database support
-* Add expense update/edit functionality
-* Add pagination
-* Add monthly expense reports
-* Add authentication and authorization
-* Add Docker support
-* Add frontend dashboard
-* Deploy the API to a cloud platform
-* Add API rate limiting
-
-## License
-
-This project is intended for learning and personal use.
